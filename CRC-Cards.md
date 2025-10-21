@@ -1,5 +1,5 @@
 ## Class: Event
-### Responsibilities:
+**Responsibilities**:
 * Store event details (name, description, time, location, registration window, optional poster image, capacity).
 * Maintain a waiting list of interested entrants.
 * Maintain a list of confirmed attendees.
@@ -7,7 +7,7 @@
 * Enforce optional geolocation requirement for joining.
 * Perform lottery selection of entrants.
 * Produce a final list of enrolled participants and export it to CSV.
-### Collaborators:
+**Collaborators**:
 * UserProfile (organizer, entrants)
 * EventManager
 * LotteryManager
@@ -18,14 +18,14 @@
 * LocationService
 
 ## Class: UserProfile
-### Responsibilities:
+**Responsibilities**:
 * Store personal information (name, email, phone).
 * Track user's role (entrant, organizer, administrator).
 * Update or delete user profile.
 * Manage joining/leaving event waiting lists.
 * Keep a history of events participated in.
 * Manage notification preferences.
-### Collaborators:
+**Collaborators**:
 * Event
 * EventManager
 * NotificationManager
@@ -34,7 +34,7 @@
 Note: UserProfile remains the canonical user record. Role-specific behavior (Entrant / Organizer / Administrator) is handled by the role classes below which collaborate with UserProfile.
 
 ## Class: Entrant (User / Participant) 
-### Responsibilities:
+**Responsibilities**:
 * Register for the system (create account, provide personal details).
 * Log in and authenticate identity (collaborate with UserManager).
 * View available competitions/events.
@@ -45,7 +45,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Manage personal profile (update contact info, password, etc.).
 * Comply with rules and guidelines set by organizers.
 * Provide feedback or report issues to organizers/administrators.
-### Collaborators:
+**Collaborators**:
 * UserProfile
 * UserManager
 * EventManager
@@ -54,7 +54,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Administrator
 
 ## Class: Organizer (Event Manager)
-### Responsibilities:
+**Responsibilities**:
 * Create and configure events (title, description, rules, deadlines).
 * Publish events so entrants can view and participate.
 * Manage submissions for their events: view entrant submissions, approve/reject/request modifications, track progress.
@@ -63,7 +63,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Generate reports on participation and outcomes.
 * Ensure fairness and compliance with competition/event rules.
 * Escalate technical or policy issues to administrators.
-### Collaborators:
+**Collaborators**:
 * Event
 * EventManager
 * SubmissionManager
@@ -71,11 +71,11 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Administrator
 
 ## Class: Submission (supports Organizer / Entrant workflows)
-### Responsibilities:
+**Responsibilities**:
 * Represent a submission/entry for an event (metadata, files, timestamps, status).
 * Track submission lifecycle (created, edited, withdrawn, accepted, rejected).
 * Store and provide access to submission content for reviewers/judges.
-### Collaborators:
+**Collaborators**:
 * SubmissionManager
 * Entrant
 * Organizer
@@ -83,11 +83,11 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * DatabaseManager
 
 ## Class: SubmissionManager (orchestrates submission workflows)
-### Responsibilities:
+**Responsibilities**:
 * Accept and persist submissions for events.
 * Provide submission listings and status tracking for entrants and organizers.
 * Enforce submission rules and deadlines (validation).
-### Collaborators:
+**Collaborators**:
 * Submission
 * Entrant
 * Organizer
@@ -96,7 +96,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * NotificationManager
 
 ## Class: Administrator
-### Responsibilities:
+**Responsibilities**:
 * Perform high-level administration tasks.
 * Remove or browse any user profiles.
 * Remove or browse any events.
@@ -110,7 +110,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Monitor system performance and availability.
 * Generate system-wide reports (usage statistics).
 * Maintain audit logs for accountability.
-### Collaborators:
+**Collaborators**:
 * EventManager
 * UserManager
 * DatabaseManager
@@ -119,13 +119,13 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Organizer
 
 ## Class: EventManager
-### Responsibilities:
+**Responsibilities**:
 * Create events.
 * Update events.
 * Delete events.
 * Coordinate lottery operations (trigger draws, replacements).
 * Interface between the app and persistent storage.
-### Collaborators:
+**Collaborators**:
 * Event
 * UserProfile
 * LotteryManager
@@ -133,50 +133,50 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * DatabaseManager
 
 ## Class: UserManager
-### Responsibilities:
+**Responsibilities**:
 * Create new user profiles.
 * Update personal information in profiles.
 * Delete profiles (user request or admin action).
 * Handle user-specific settings (e.g., notification opt-out).
 * Authenticate users and support credential reset flows (collaborates with Administrator responsibilities).
-### Collaborators:
+**Collaborators**:
 * UserProfile
 * DatabaseManager
 * Administrator
 
 ## Class: LotteryManager
-### Responsibilities:
+**Responsibilities**:
 * Implement lottery-drawing algorithm.
 * Randomly select entrants from an event's waiting list.
 * Handle subsequent replacement draws.
-### Collaborators:
+**Collaborators**:
 * Event
 * UserProfile (entrants)
 * EventManager
 * NotificationManager
 
 ## Class: NotificationManager
-### Responsibilities:
+**Responsibilities**:
 * Send push notifications to users.
 * Notify entrants of lottery results and submission results.
 * Send bulk notifications to user categories.
 * Respect user notification preferences (opt-out).
 * Optionally log notification history.
-### Collaborators:
+**Collaborators**:
 * UserProfile (recipients)
 * Event (context)
 * UserManager
 * SubmissionManager
 
 ## Class: DatabaseManager
-### Responsibilities:
+**Responsibilities**:
 * Handle all Firebase interactions.
 * Store and retrieve events.
 * Store and retrieve user profiles.
 * Store and retrieve images.
 * Store and retrieve submissions, reviews, and real-time status updates.
 * Ensure data is kept in sync.
-### Collaborators:
+**Collaborators**:
 * EventManager
 * UserManager
 * ImageManager
@@ -184,47 +184,47 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * ReviewManager
 
 ## Class: QRCodeManager
-### Responsibilities:
+**Responsibilities**:
 * Generate unique QR codes for events.
 * Decode scanned QR codes with QRCodeScannerActivity
 * Launch corresponding event details view.
-### Collaborators:
+**Collaborators**:
 * Event
 * EventManager
 * QRCodeScannerActivity
 
 ## Class: ImageManager
-### Responsibilities:
+**Responsibilities**:
 * Handle uploading event poster images.
 * Handle retrieving event poster images.
 * Store images in Firebase storage.
 * Maintain references in event data.
-### Collaborators:
+**Collaborators**:
 * Event
 * DatabaseManager
 
 ## Class: CSVExporter
-### Responsibilities:
+**Responsibilities**:
 * Export data to CSV.
 * Generate a CSV file of entrants for an event's final enrollment list.
-### Collaborators:
+**Collaborators**:
 * Event
 * EventManager
 
 ## Class: LocationService
-### Responsibilities:
+**Responsibilities**:
 * Check user's geolocation when joining an event if required.
-### Collaborators:
+**Collaborators**:
 * Event
 * QRCodeManager (implied interaction with event joining process)
 
 ## Class: EventListActivity
-### Responsibilities:
+**Responsibilities**:
 * Display a scrollable list of available events.
 * Provide options to filter events (delegates to FilterActivity / inline simple filters).
 * Allow user to tap an event for details.
 * Optionally show map or filter controls.
-### Collaborators:
+**Collaborators**:
 * EventManager
 * FilterActivity / FilterFragment
 * FilterService
@@ -232,14 +232,14 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * EventDetailActivity
 
 ## Class: EventDetailActivity
-### Responsibilities:
+**Responsibilities**:
 * Show full details of a selected event.
 * Allow entrant to join or leave waiting list.
 * Allow scanning event's QR code to confirm identity.
 * Allow user to sign up (confirm participation).
 * Display counts of current entrants/attendees.
 * Provide access to submission actions when an event accepts submissions.
-### Collaborators:
+**Collaborators**:
 * Event
 * UserProfile
 * EventManager
@@ -249,50 +249,50 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * SubmissionManager
 
 ## Class: CreateEventActivity
-### Responsibilities:
+**Responsibilities**:
 * Provide form for organizers to create a new event.
 * Input all event fields.
 * Upload or update poster image.
 * Automatically generate and display event's QR code.
-### Collaborators:
+**Collaborators**:
 * EventManager
 * ImageManager
 * QRCodeManager
 * UserProfile (organizer)
 
 ## Class: ProfileActivity
-### Responsibilities:
+**Responsibilities**:
 * Display current user's profile information.
 * Allow user to edit their info.
 * Allow user to delete their profile.
 * Provide toggle for notification preferences.
-### Collaborators:
+**Collaborators**:
 * UserManager
 * NotificationManager
 * UserProfile
 
 ## Class: QRCodeScannerActivity
-### Responsibilities:
+**Responsibilities**:
 * Activate device camera to scan a QR code.
 * Interpret scanned code.
 * Send the correct event to QRCodeManager
-### Collaborators:
+**Collaborators**:
 * QRCodeManager
 * EventManager
 
 ## Class: MapActivity
-### Responsibilities:
+**Responsibilities**:
 * Show a map view of all entrants' locations for an event.
 * Mark each waiting-list user's join location.
 * Allow map-bounds or radius filtering (uses FilterActivity UI to set filters).
-### Collaborators:
+**Collaborators**:
 * EventManager
 * FilterActivity / FilterFragment
 * FilterService
 * UserProfile (entrants)
 
 ## Class: AdminActivity
-### Responsibilities:
+**Responsibilities**:
 * Provide administration dashboard.
 * Allow admin to browse and remove events.
 * Allow admin to browse and remove user profiles.
@@ -300,7 +300,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Allow admin to disable/remove organizers.
 * Allow admin to review logs of notifications.
 * Provide advanced search/filtering for moderation and reporting (uses FilterActivity).
-### Collaborators:
+**Collaborators**:
 * EventManager
 * UserManager
 * DatabaseManager
@@ -309,7 +309,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * FilterService
 
 ## Class: FilterActivity / FilterFragment
-### Responsibilities:
+**Responsibilities**:
 * Provide a reusable UI for building and editing event filter criteria (date range, time, capacity, keywords, price range).
 * Let users apply filters directly to the listing.
 * Save / load filter presets (user-specific).
@@ -317,7 +317,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Expose filter changes via callback/events to host activities (e.g., EventListActivity, MapActivity, AdminActivity).
 * Validate filter inputs (date ranges, numeric limits).
 * Persist last-used filters per user (optional) and restore them on next visit.
-## Collaborators:
+**Collaborators**:
 * FilterService
 * EventListActivity
 * MapActivity
@@ -328,13 +328,13 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * UI components (date pickers, sliders, tag selectors, map widget)
 
 ## Class: FilterService
-### Responsibilities:
+**Responsibilities**:
 * Accept FilterCriteria and return paginated EventSummary results.
 * Support server-side filtering (preferred for large datasets) or local filtering (for small offline caches).
 * Combine filters efficiently: date range, text search, price range.
 * Expose an API for preview (e.g., countMatches(criteria)), and for pagination (getPage(criteria, page, pageSize)).
 * Cache recent filter results for responsiveness.
-### Collaborators:
+**Collaborators**:
 * DatabaseManager / Search index (Elasticsearch / Firestore queries)
 * EventManager
 * LocationService
