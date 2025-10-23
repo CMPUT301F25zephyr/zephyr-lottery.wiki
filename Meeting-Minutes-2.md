@@ -1,0 +1,31 @@
+Attendance: restia, joshua, dinara, leon
+
+Takeaways:
+- coding, testing and uml next up
+- Sprint planning
+  - What are we doing
+  - Who is doing what
+  - Next week: Did you deliver on the task you were assigned
+- Think about what will form the foundation of the project and do that first
+  - 40-55% of user stories need to be done for the halfway checkpoint
+  - can start coding in figma flowchart order
+  - firebase connection is also a good foundation idea
+- Code documentation
+  - javadocs and blackbox testing
+  - most user stories are blackbox testing, of course not every single one can be tested
+- UML design
+  - connections between fragments, pages
+  - make it clear and not too cluttered
+- update UI as changes happen
+- also update user story difficulties and halfway checkpoint labels if any feel wrong
+- also update CRC cards if we add/change classes
+- random tips:
+  - 2 people should take initiative on the foundation, making sure that all requirements are met (and that we don't go overboard on features)
+  - make **structured folders** instead of all classes in one folder
+  - firebase helper class (takes all queries from any page)
+- Github: branch out, make stuff, merge back, run tests to make sure the project still runs
+- for next week
+  - make project/upload to github
+  - meet sometime before next meeting
+  - assign tasks
+  - complete at least 1 user story
