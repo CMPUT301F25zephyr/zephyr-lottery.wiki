@@ -7,6 +7,7 @@
 * Enforce optional geolocation requirement for joining.
 * Perform lottery selection of entrants.
 * Produce a final list of enrolled participants and export it to CSV.
+
 **Collaborators**:
 * UserProfile (organizer, entrants)
 * EventManager
@@ -25,6 +26,7 @@
 * Manage joining/leaving event waiting lists.
 * Keep a history of events participated in.
 * Manage notification preferences.
+
 **Collaborators**:
 * Event
 * EventManager
@@ -45,6 +47,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Manage personal profile (update contact info, password, etc.).
 * Comply with rules and guidelines set by organizers.
 * Provide feedback or report issues to organizers/administrators.
+
 **Collaborators**:
 * UserProfile
 * UserManager
@@ -63,6 +66,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Generate reports on participation and outcomes.
 * Ensure fairness and compliance with competition/event rules.
 * Escalate technical or policy issues to administrators.
+
 **Collaborators**:
 * Event
 * EventManager
@@ -75,6 +79,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Represent a submission/entry for an event (metadata, files, timestamps, status).
 * Track submission lifecycle (created, edited, withdrawn, accepted, rejected).
 * Store and provide access to submission content for reviewers/judges.
+
 **Collaborators**:
 * SubmissionManager
 * Entrant
@@ -87,6 +92,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Accept and persist submissions for events.
 * Provide submission listings and status tracking for entrants and organizers.
 * Enforce submission rules and deadlines (validation).
+
 **Collaborators**:
 * Submission
 * Entrant
@@ -110,6 +116,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Monitor system performance and availability.
 * Generate system-wide reports (usage statistics).
 * Maintain audit logs for accountability.
+
 **Collaborators**:
 * EventManager
 * UserManager
@@ -125,6 +132,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Delete events.
 * Coordinate lottery operations (trigger draws, replacements).
 * Interface between the app and persistent storage.
+
 **Collaborators**:
 * Event
 * UserProfile
@@ -139,6 +147,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Delete profiles (user request or admin action).
 * Handle user-specific settings (e.g., notification opt-out).
 * Authenticate users and support credential reset flows (collaborates with Administrator responsibilities).
+
 **Collaborators**:
 * UserProfile
 * DatabaseManager
@@ -149,6 +158,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Implement lottery-drawing algorithm.
 * Randomly select entrants from an event's waiting list.
 * Handle subsequent replacement draws.
+
 **Collaborators**:
 * Event
 * UserProfile (entrants)
@@ -162,6 +172,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Send bulk notifications to user categories.
 * Respect user notification preferences (opt-out).
 * Optionally log notification history.
+
 **Collaborators**:
 * UserProfile (recipients)
 * Event (context)
@@ -176,6 +187,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Store and retrieve images.
 * Store and retrieve submissions, reviews, and real-time status updates.
 * Ensure data is kept in sync.
+
 **Collaborators**:
 * EventManager
 * UserManager
@@ -188,6 +200,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Generate unique QR codes for events.
 * Decode scanned QR codes with QRCodeScannerActivity
 * Launch corresponding event details view.
+
 **Collaborators**:
 * Event
 * EventManager
@@ -199,6 +212,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Handle retrieving event poster images.
 * Store images in Firebase storage.
 * Maintain references in event data.
+
 **Collaborators**:
 * Event
 * DatabaseManager
@@ -207,6 +221,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 **Responsibilities**:
 * Export data to CSV.
 * Generate a CSV file of entrants for an event's final enrollment list.
+
 **Collaborators**:
 * Event
 * EventManager
@@ -214,6 +229,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 ## Class: LocationService
 **Responsibilities**:
 * Check user's geolocation when joining an event if required.
+
 **Collaborators**:
 * Event
 * QRCodeManager (implied interaction with event joining process)
@@ -224,6 +240,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Provide options to filter events (delegates to FilterActivity / inline simple filters).
 * Allow user to tap an event for details.
 * Optionally show map or filter controls.
+
 **Collaborators**:
 * EventManager
 * FilterActivity / FilterFragment
@@ -239,6 +256,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Allow user to sign up (confirm participation).
 * Display counts of current entrants/attendees.
 * Provide access to submission actions when an event accepts submissions.
+
 **Collaborators**:
 * Event
 * UserProfile
@@ -254,6 +272,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Input all event fields.
 * Upload or update poster image.
 * Automatically generate and display event's QR code.
+
 **Collaborators**:
 * EventManager
 * ImageManager
@@ -266,6 +285,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Allow user to edit their info.
 * Allow user to delete their profile.
 * Provide toggle for notification preferences.
+
 **Collaborators**:
 * UserManager
 * NotificationManager
@@ -276,6 +296,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Activate device camera to scan a QR code.
 * Interpret scanned code.
 * Send the correct event to QRCodeManager
+
 **Collaborators**:
 * QRCodeManager
 * EventManager
@@ -285,6 +306,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Show a map view of all entrants' locations for an event.
 * Mark each waiting-list user's join location.
 * Allow map-bounds or radius filtering (uses FilterActivity UI to set filters).
+
 **Collaborators**:
 * EventManager
 * FilterActivity / FilterFragment
@@ -300,6 +322,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Allow admin to disable/remove organizers.
 * Allow admin to review logs of notifications.
 * Provide advanced search/filtering for moderation and reporting (uses FilterActivity).
+
 **Collaborators**:
 * EventManager
 * UserManager
@@ -317,6 +340,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Expose filter changes via callback/events to host activities (e.g., EventListActivity, MapActivity, AdminActivity).
 * Validate filter inputs (date ranges, numeric limits).
 * Persist last-used filters per user (optional) and restore them on next visit.
+
 **Collaborators**:
 * FilterService
 * EventListActivity
@@ -334,6 +358,7 @@ Note: UserProfile remains the canonical user record. Role-specific behavior (Ent
 * Combine filters efficiently: date range, text search, price range.
 * Expose an API for preview (e.g., countMatches(criteria)), and for pagination (getPage(criteria, page, pageSize)).
 * Cache recent filter results for responsiveness.
+
 **Collaborators**:
 * DatabaseManager / Search index (Elasticsearch / Firestore queries)
 * EventManager
