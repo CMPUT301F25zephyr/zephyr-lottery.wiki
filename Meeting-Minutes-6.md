@@ -35,7 +35,7 @@ some examples
 
 make sure figma is at least close to the final app, with the general button placements and same buttons
 
-**Important Testing Stuff:*
+**Important Testing Stuff:**
 - At least half of the user stories should be tested
 - Ensure that some user stories are tested both whitebox and blackbox (such as creating an event in the frontend and backend)
   - Test if you can fill out the form is an example
