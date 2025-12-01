@@ -1,368 +1,436 @@
-## Class: Event
-**Responsibilities**:
-* Store event details (name, description, time, location, registration window, optional poster image, capacity).
-* Maintain a waiting list of interested entrants.
-* Maintain a list of confirmed attendees.
-* Generate and manage a unique promotional QR code linking to the event.
-* Enforce optional geolocation requirement for joining.
-* Perform lottery selection of entrants.
-* Produce a final list of enrolled participants and export it to CSV.
 
-**Collaborators**:
-* UserProfile (organizer, entrants)
-* EventManager
-* LotteryManager
-* NotificationManager
+
+## Class: AddEventActivity
+**Responsibilities:**
+* Display form to create a new event.
+* Upload poster image.
+* Validate inputs and submit data.
+* Save event to Firestore.
+
+**Collaborators:**
+* Event
+* EventRepository
+* ImageManager (implicit via posterImage logic)
+* QRCodeOrgActivity
+* UserProfile
+
+---
+
+## Class: AdmDeleteProfileDiagActivity
+**Responsibilities:**
+* Show confirmation dialog when admin deletes a profile.
+* Call ProfileArrayAdapter callback for deletion.
+
+**Collaborators:**
+* ProfileArrayAdapter
+* UserProfile
+* FirebaseFirestore
+
+---
+
+## Class: AdmEventDetailActivity
+**Responsibilities:**
+* Show full details of a selected event (admin view).
+* Allow delete, inspect, cleanup actions.
+
+**Collaborators:**
+* Event
+* EventRepository
+* UserProfile
+
+---
+
+## Class: AdmEventDialogActivity
+**Responsibilities:**
+* Display dialog for event management actions.
+* Support deletion and modification triggers.
+
+**Collaborators:**
+* Event
+* AdmEventsActivity
+* EventRepository
+
+---
+
+## Class: AdmEventsActivity
+**Responsibilities:**
+* Display all events to administrators.
+* Allow view/delete/filter actions.
+
+**Collaborators:**
+* Event
+* EventArrayAdapter
+* EventRepository
+* AdmEventDetailActivity
+
+---
+
+## Class: AdmProfilesActivity
+**Responsibilities:**
+* Display all user profiles for admin management.
+* Allow delete/inspect/filter.
+
+**Collaborators:**
+* UserProfile
+* ProfileArrayAdapter
+* FirebaseFirestore
+* AdmDeleteProfileDiagActivity
+
+---
+
+## Class: AdmProfilesFilterActivity
+**Responsibilities:**
+* Provide filtering UI for profiles.
+* Return filtered results to AdmProfilesActivity.
+
+**Collaborators:**
+* UserProfile
+* AdmProfilesActivity
+
+---
+
+## Class: DrawWinnersPopupActivity
+**Responsibilities:**
+* Display lottery winners in a popup.
+* Show detailed list of selected winner emails.
+
+**Collaborators:**
+* OrgMyEventDetailsActivity
+* Event
+* UserProfile
+
+---
+
+## Class: EntEventDetailActivity
+**Responsibilities:**
+* Show entrant view of an event.
+* Join/leave waiting list.
+* Display participation details.
+* Accept or decline invitation.
+
+**Collaborators:**
+* Event
+* UserProfile
+* EventRepository
+* FCMTokenManager
+* Participant
+* WaitingListEntry
+
+---
+
+## Class: EntEventHistoryActivity
+**Responsibilities:**
+* Show list of past events the entrant interacted with.
+
+**Collaborators:**
+* Event
+* EventArrayAdapter
+* UserProfile
+
+---
+
+## Class: EntEventsActivity
+**Responsibilities:**
+* Display all available events to entrants.
+* Allow search/filter, and navigation to event details.
+
+**Collaborators:**
+* EventRepository
+* EventArrayAdapter
+* UserProfile
+
+---
+
+## Class: EventInvitationActivity
+**Responsibilities:**
+* Display invitation popup.
+* Allow accept/decline actions.
+
+**Collaborators:**
+* Event
+* EventRepository
+* UserProfile
+* Participant
+
+---
+
+## Class: HomeAdmActivity
+**Responsibilities:**
+* Admin home screen.
+* Navigate to admin functions.
+
+**Collaborators:**
+* AdmEventsActivity
+* AdmProfilesActivity
+
+---
+
+## Class: HomeEntActivity
+**Responsibilities:**
+* Entrant home screen.
+* Navigate to entrant functions and event lists.
+
+**Collaborators:**
+* EntEventsActivity
+* UserProfileActivity
+
+---
+
+## Class: HomeOrgActivity
+**Responsibilities:**
+* Organizer home screen.
+* Navigate to organizer functions.
+
+**Collaborators:**
+* OrgMyEventsActivity
+* UserProfileActivity
+
+---
+
+## Class: LoginActivity
+**Responsibilities:**
+* Handle user sign-in.
+* Verify credentials.
+* Route to correct home screen depending on role.
+
+**Collaborators:**
+* FirebaseAuth
+* UserProfile
+* FirebaseFirestore
+
+---
+
+## Class: OrgEditEventActivity
+**Responsibilities:**
+* Allow organizers to edit poster images.
+* Update poster image in Firestore.
+* Display current event poster.
+
+**Collaborators:**
+* Event
+* EventRepository
+* ImageManager (implicit via base64 conversion)
+* OrgMyEventDetailsActivity
+
+---
+
+## Class: OrgEntrantsMapActivity
+**Responsibilities:**
+* Display map of waiting-list entrants.
+* Mark locations of entrants.
+* Zoom camera to include all markers.
+
+**Collaborators:**
+* EventRepository
+* WaitingListEntry
+* Mapbox MapView
+
+---
+
+## Class: OrgMyEventDetailsActivity
+**Responsibilities:**
+* Display full details for organizer view.
+* Manage lottery drawing.
+* Generate QR code.
+* View entrants.
+* Edit event.
+* Display poster image.
+
+**Collaborators:**
+* Event
+* EventRepository
+* UserProfile
+* DrawWinnersPopupActivity
+* QRCodeOrgActivity
+* OrgEditEventActivity
+* WaitingListEntry
+
+---
+
+## Class: OrgMyEventEntrantsActivity
+**Responsibilities:**
+* Display all entrants currently registered.
+* Export entrant list to CSV.
+
+**Collaborators:**
+* Event
+* UserProfile
+* CSVExporter (manual code by your team)
+* FirebaseFirestore
+
+---
+
+## Class: OrgMyEventsActivity
+**Responsibilities:**
+* Display all events created by organizer.
+* Navigate to details or creation.
+
+**Collaborators:**
+* Event
+* EventArrayAdapter
+* AddEventActivity
+* OrgMyEventDetailsActivity
+
+---
+
+## Class: QRCodeOrgActivity
+**Responsibilities:**
+* Generate QR code for event.
+* Display QR code.
+* Navigate back to organizer event details.
+
+**Collaborators:**
+* Event
 * QRCodeManager
-* ImageManager
-* CSVExporter
-* LocationService
+* OrgMyEventDetailsActivity
+
+---
+
+## Class: UserProfileActivity
+**Responsibilities:**
+* Display and allow update of user profile.
+* Update phone/username/password.
+* Delete account.
+* Modify notification preferences.
+
+**Collaborators:**
+* UserProfile
+* UserManager
+* EventRepository
+* NotificationManager
+
+---
+
+# ───────────────  
+# MODELS  
+# ───────────────  
+
+## Class: Event
+**Responsibilities:**
+* Store all event details.
+* Maintain lists: entrants, winners, waitlist, accepted, rejected.
+* Provide weekday helpers.
+* Manage sample size and posterImage.
+
+**Collaborators:**
+* UserProfile
+* Participant
+* WaitingListEntry
+* EventRepository
+
+---
+
+## Class: Participant
+**Responsibilities:**
+* Store participant status and timestamps.
+* Represent invitation and selection lifecycle.
+
+**Collaborators:**
+* Event
+* EventRepository
+
+---
+
+## Class: WaitingListEntry
+**Responsibilities:**
+* Store entrant location + joined timestamp.
+* Represent waiting-list items.
+
+**Collaborators:**
+* EventRepository
+* OrgEntrantsMapActivity
+
+---
 
 ## Class: UserProfile
-**Responsibilities**:
-* Store personal information (name, email, phone).
-* Track user's role (entrant, organizer, administrator).
-* Update or delete user profile.
-* Manage joining/leaving event waiting lists.
-* Keep a history of events participated in.
-* Manage notification preferences.
+**Responsibilities:**
+* Store user info.
+* Manage invitation codes.
+* Store FCM token.
 
-**Collaborators**:
-* Event
-* EventManager
+**Collaborators:**
+* Participant
+* EventRepository
 * NotificationManager
-* UserManager
 
-Note: UserProfile remains the canonical user record. Role-specific behavior (Entrant / Organizer / Administrator) is handled by the role classes below which collaborate with UserProfile.
+---
 
-## Class: Entrant (User / Participant) 
-**Responsibilities**:
-* Register for the system (create account, provide personal details).
-* Log in and authenticate identity (collaborate with UserManager).
-* View available competitions/events.
-* Submit entries where applicable (upload content, fill forms, provide required data).
-* Edit or withdraw their submissions before deadlines.
-* Track submission/registration status (pending, accepted, rejected, under review, enrolled).
-* Receive notifications about results.
-* Manage personal profile (update contact info, password, etc.).
-* Comply with rules and guidelines set by organizers.
-* Provide feedback or report issues to organizers/administrators.
+# ───────────────  
+# REPOSITORY / SERVICES / UTILS  
+# ───────────────  
 
-**Collaborators**:
+## Class: EventRepository
+**Responsibilities:**
+* Manage participant status.
+* Accept/decline invitations.
+* Invite next waiting-list entrant.
+* Listen to participant status changes.
+* Manage waiting-list locations.
+
+**Collaborators:**
+* Event
+* Participant
+* WaitingListEntry
+* FirebaseFirestore
+
+---
+
+## Class: MyFirebaseMessagingService
+**Responsibilities:**
+* Handle receipt of push notifications.
+* Manage notification channel.
+* Save FCM token via FCMTokenManager.
+
+**Collaborators:**
+* FCMTokenManager
 * UserProfile
-* UserManager
-* EventManager
-* SubmissionManager
-* NotificationManager
-* Administrator
-
-## Class: Organizer (Event Manager)
-**Responsibilities**:
-* Create and configure events (title, description, rules, deadlines).
-* Publish events so entrants can view and participate.
-* Manage submissions for their events: view entrant submissions, approve/reject/request modifications, track progress.
-* Communicate with entrants (send updates, clarifications, or results).
-* Monitor competition timeline (open, ongoing, closed).
-* Generate reports on participation and outcomes.
-* Ensure fairness and compliance with competition/event rules.
-* Escalate technical or policy issues to administrators.
-
-**Collaborators**:
-* Event
-* EventManager
-* SubmissionManager
-* NotificationManager
-* Administrator
-
-## Class: Submission (supports Organizer / Entrant workflows)
-**Responsibilities**:
-* Represent a submission/entry for an event (metadata, files, timestamps, status).
-* Track submission lifecycle (created, edited, withdrawn, accepted, rejected).
-* Store and provide access to submission content for reviewers/judges.
-
-**Collaborators**:
-* SubmissionManager
-* Entrant
-* Organizer
-* ReviewManager
-* DatabaseManager
-
-## Class: SubmissionManager (orchestrates submission workflows)
-**Responsibilities**:
-* Accept and persist submissions for events.
-* Provide submission listings and status tracking for entrants and organizers.
-* Enforce submission rules and deadlines (validation).
-
-**Collaborators**:
-* Submission
-* Entrant
-* Organizer
-* ReviewManager
-* DatabaseManager
 * NotificationManager
 
-## Class: Administrator
-**Responsibilities**:
-* Perform high-level administration tasks.
-* Remove or browse any user profiles.
-* Remove or browse any events.
-* Remove or browse any uploaded images.
-* Remove organizers.
-* Review logs of notifications sent by organizers.
-* Manage user accounts (entrants and organizers): approve or deactivate accounts, reset credentials, resolve login issues.
-* Oversee system security and data integrity.
-* Enforce platform-wide policies and compliance (privacy, terms of service).
-* Provide technical support for organizers and entrants; handle escalations (disputes, misconduct, inappropriate content).
-* Monitor system performance and availability.
-* Generate system-wide reports (usage statistics).
-* Maintain audit logs for accountability.
+---
 
-**Collaborators**:
-* EventManager
-* UserManager
-* DatabaseManager
-* NotificationManager
-* Entrant
-* Organizer
+## Class: FCMTokenManager
+**Responsibilities:**
+* Store and update FCM tokens in Firestore.
+* Attach token to UserProfile.
 
-## Class: EventManager
-**Responsibilities**:
-* Create events.
-* Update events.
-* Delete events.
-* Coordinate lottery operations (trigger draws, replacements).
-* Interface between the app and persistent storage.
-
-**Collaborators**:
-* Event
+**Collaborators:**
 * UserProfile
-* LotteryManager
-* NotificationManager
-* DatabaseManager
+* FirebaseFirestore
 
-## Class: UserManager
-**Responsibilities**:
-* Create new user profiles.
-* Update personal information in profiles.
-* Delete profiles (user request or admin action).
-* Handle user-specific settings (e.g., notification opt-out).
-* Authenticate users and support credential reset flows (collaborates with Administrator responsibilities).
+---
 
-**Collaborators**:
+## Class: ValidationUtil
+**Responsibilities:**
+* Validate phone numbers.
+* Sanitize input.
+* Provide error messages.
+
+**Collaborators:**
+* UserProfileActivity
+* AddEventActivity
+
+---
+
+# ───────────────  
+# ADAPTERS  
+# ───────────────  
+
+## Class: EventArrayAdapter
+**Responsibilities:**
+* Convert Event objects into ListView rows.
+
+**Collaborators:**
+* Event
+
+---
+
+## Class: ProfileArrayAdapter
+**Responsibilities:**
+* Convert UserProfile objects into ListView rows.
+* Handle delete button callback.
+
+**Collaborators:**
 * UserProfile
-* DatabaseManager
-* Administrator
+* AdmProfilesActivity
 
-## Class: LotteryManager
-**Responsibilities**:
-* Implement lottery-drawing algorithm.
-* Randomly select entrants from an event's waiting list.
-* Handle subsequent replacement draws.
-
-**Collaborators**:
-* Event
-* UserProfile (entrants)
-* EventManager
-* NotificationManager
-
-## Class: NotificationManager
-**Responsibilities**:
-* Send push notifications to users.
-* Notify entrants of lottery results and submission results.
-* Send bulk notifications to user categories.
-* Respect user notification preferences (opt-out).
-* Optionally log notification history.
-
-**Collaborators**:
-* UserProfile (recipients)
-* Event (context)
-* UserManager
-* SubmissionManager
-
-## Class: DatabaseManager
-**Responsibilities**:
-* Handle all Firebase interactions.
-* Store and retrieve events.
-* Store and retrieve user profiles.
-* Store and retrieve images.
-* Store and retrieve submissions, reviews, and real-time status updates.
-* Ensure data is kept in sync.
-
-**Collaborators**:
-* EventManager
-* UserManager
-* ImageManager
-* SubmissionManager
-* ReviewManager
-
-## Class: QRCodeManager
-**Responsibilities**:
-* Generate unique QR codes for events.
-* Decode scanned QR codes with QRCodeScannerActivity
-* Launch corresponding event details view.
-
-**Collaborators**:
-* Event
-* EventManager
-* QRCodeScannerActivity
-
-## Class: ImageManager
-**Responsibilities**:
-* Handle uploading event poster images.
-* Handle retrieving event poster images.
-* Store images in Firebase storage.
-* Maintain references in event data.
-
-**Collaborators**:
-* Event
-* DatabaseManager
-
-## Class: CSVExporter
-**Responsibilities**:
-* Export data to CSV.
-* Generate a CSV file of entrants for an event's final enrollment list.
-
-**Collaborators**:
-* Event
-* EventManager
-
-## Class: LocationService
-**Responsibilities**:
-* Check user's geolocation when joining an event if required.
-
-**Collaborators**:
-* Event
-* QRCodeManager (implied interaction with event joining process)
-
-## Class: EventListActivity
-**Responsibilities**:
-* Display a scrollable list of available events.
-* Provide options to filter events (delegates to FilterActivity / inline simple filters).
-* Allow user to tap an event for details.
-* Optionally show map or filter controls.
-
-**Collaborators**:
-* EventManager
-* FilterActivity / FilterFragment
-* FilterService
-* UserProfile (for filters)
-* EventDetailActivity
-
-## Class: EventDetailActivity
-**Responsibilities**:
-* Show full details of a selected event.
-* Allow entrant to join or leave waiting list.
-* Allow scanning event's QR code to confirm identity.
-* Allow user to sign up (confirm participation).
-* Display counts of current entrants/attendees.
-* Provide access to submission actions when an event accepts submissions.
-
-**Collaborators**:
-* Event
-* UserProfile
-* EventManager
-* NotificationManager
-* QRCodeManager
-* LotteryManager
-* SubmissionManager
-
-## Class: CreateEventActivity
-**Responsibilities**:
-* Provide form for organizers to create a new event.
-* Input all event fields.
-* Upload or update poster image.
-* Automatically generate and display event's QR code.
-
-**Collaborators**:
-* EventManager
-* ImageManager
-* QRCodeManager
-* UserProfile (organizer)
-
-## Class: ProfileActivity
-**Responsibilities**:
-* Display current user's profile information.
-* Allow user to edit their info.
-* Allow user to delete their profile.
-* Provide toggle for notification preferences.
-
-**Collaborators**:
-* UserManager
-* NotificationManager
-* UserProfile
-
-## Class: QRCodeScannerActivity
-**Responsibilities**:
-* Activate device camera to scan a QR code.
-* Interpret scanned code.
-* Send the correct event to QRCodeManager
-
-**Collaborators**:
-* QRCodeManager
-* EventManager
-
-## Class: MapActivity
-**Responsibilities**:
-* Show a map view of all entrants' locations for an event.
-* Mark each waiting-list user's join location.
-* Allow map-bounds or radius filtering (uses FilterActivity UI to set filters).
-
-**Collaborators**:
-* EventManager
-* FilterActivity / FilterFragment
-* FilterService
-* UserProfile (entrants)
-
-## Class: AdminActivity
-**Responsibilities**:
-* Provide administration dashboard.
-* Allow admin to browse and remove events.
-* Allow admin to browse and remove user profiles.
-* Allow admin to browse and remove uploaded images.
-* Allow admin to disable/remove organizers.
-* Allow admin to review logs of notifications.
-* Provide advanced search/filtering for moderation and reporting (uses FilterActivity).
-
-**Collaborators**:
-* EventManager
-* UserManager
-* DatabaseManager
-* NotificationManager
-* FilterActivity / FilterFragment
-* FilterService
-
-## Class: FilterActivity / FilterFragment
-**Responsibilities**:
-* Provide a reusable UI for building and editing event filter criteria (date range, time, capacity, keywords, price range).
-* Let users apply filters directly to the listing.
-* Save / load filter presets (user-specific).
-* Provide "Apply" and “Reset" actions.
-* Expose filter changes via callback/events to host activities (e.g., EventListActivity, MapActivity, AdminActivity).
-* Validate filter inputs (date ranges, numeric limits).
-* Persist last-used filters per user (optional) and restore them on next visit.
-
-**Collaborators**:
-* FilterService
-* EventListActivity
-* MapActivity
-* AdminActivity
-* UserProfile
-* DatabaseManager / NetworkLayer
-* LocationService
-* UI components (date pickers, sliders, tag selectors, map widget)
-
-## Class: FilterService
-**Responsibilities**:
-* Accept FilterCriteria and return paginated EventSummary results.
-* Support server-side filtering (preferred for large datasets) or local filtering (for small offline caches).
-* Combine filters efficiently: date range, text search, price range.
-* Expose an API for preview (e.g., countMatches(criteria)), and for pagination (getPage(criteria, page, pageSize)).
-* Cache recent filter results for responsiveness.
-
-**Collaborators**:
-* DatabaseManager / Search index (Elasticsearch / Firestore queries)
-* EventManager
-* LocationService
-* UserManager
-* CacheService (optional)
-* AuditService (optional: record large exports / heavy queries)
+---
