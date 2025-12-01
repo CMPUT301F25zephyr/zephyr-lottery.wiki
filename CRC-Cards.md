@@ -1,4 +1,6 @@
-
+# ───────────────  
+# ACTIVITIES  
+# ─────────────── 
 
 ## Class: AddEventActivity
 **Responsibilities:**
@@ -434,3 +436,7 @@
 * AdmProfilesActivity
 
 ---
+
+# ───────────────  
+# END OF CRC CARDS  
+# ───────────────
